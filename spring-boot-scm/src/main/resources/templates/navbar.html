@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<nav th:fragment="navbar" class="bg-[#080c14]/85 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-6">
+        <a th:href="@{/}" class="text-lg font-bold tracking-tight text-white whitespace-nowrap">
+            SmartContact
+        </a>
+
+        <div class="flex items-center gap-6 text-sm font-medium text-slate-300">
+            <a th:href="@{/}" sec:authorize="isAnonymous()" class="hover:text-white">Home</a>
+            <a th:href="@{/login}" sec:authorize="isAnonymous()" class="hover:text-white">Sign In</a>
+            <a th:href="@{/register}" sec:authorize="isAnonymous()"
+               class="px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-500">Create Account</a>
+
+            <a th:href="@{/user/dashboard}" sec:authorize="isAuthenticated()" class="hover:text-white">Dashboard</a>
+            <a th:href="@{/user/contacts}" sec:authorize="isAuthenticated()" class="hover:text-white">Contacts</a>
+            <a th:href="@{/user/contacts/add}" sec:authorize="isAuthenticated()" class="hover:text-white">Add Contact</a>
+            <a th:href="@{/user/profile}" sec:authorize="isAuthenticated()" class="hover:text-white">Profile</a>
+
+            <form sec:authorize="isAuthenticated()" th:action="@{/do-logout}" method="post" class="inline">
+                <button type="submit"
+                        class="px-3 py-1.5 rounded-lg border border-white/15 bg-white/[0.05] text-slate-200 hover:bg-white/[0.1] hover:text-white">
+                    Sign Out
+                </button>
+            </form>
+        </div>
+    </div>
+</nav>
+</body>
+</html>

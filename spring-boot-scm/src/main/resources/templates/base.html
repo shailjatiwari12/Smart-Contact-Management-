@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:fragment="layout(content, title)">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title th:replace="${title}">SmartContact</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col bg-[#06090f]"
+      style="background-image: radial-gradient(at 10% 0%, rgba(37,99,235,0.14) 0px, transparent 50%), radial-gradient(at 92% 6%, rgba(14,165,233,0.09) 0px, transparent 45%), radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px); background-size: 100% 100%, 100% 100%, 26px 26px;">
+    <div th:replace="~{navbar :: navbar}"></div>
+    <main class="flex-1">
+        <div th:replace="${content}"></div>
+    </main>
+    <footer class="border-t border-white/10 bg-[#080c14]/80 backdrop-blur-sm py-5 text-center text-xs text-slate-400">
+        Smart Contact Management System · Spring Boot &amp; MySQL
+    </footer>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base :: layout(~{::section}, ~{::title})}">
+<head>
+    <title>Search Results — SmartContact</title>
+</head>
+<body>
+<section class="max-w-6xl mx-auto px-6 py-10 flex flex-col md:flex-row gap-8">
+    <div th:replace="~{user/sidebar :: sidebar}"></div>
+
+    <div class="flex-1 min-w-0">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+                <h1 class="text-2xl font-bold text-white">Search Results</h1>
+                <p class="mt-1 text-sm text-slate-400">
+                    Found <span class="tabular-nums font-medium text-slate-200" th:text="${contactPage.totalElements}">0</span> matching contacts
+                    <span th:if="${searchForm.value != null && !searchForm.value.isEmpty()}">
+                        for "<span th:text="${searchForm.value}">query</span>"
+                    </span>
+                </p>
+            </div>
+            <a th:href="@{/user/contacts}" class="text-sm font-medium text-blue-400 hover:text-blue-300">Clear search</a>
+        </div>
+
+        <form th:action="@{/user/contacts/search}" th:object="${searchForm}" method="get"
+              class="mt-6 flex flex-col sm:flex-row gap-3">
+            <select th:field="*{field}"
+                    class="rounded-lg border border-white/15 bg-[#0b101b] px-3.5 py-2 text-sm text-slate-200 focus:border-blue-500 focus:outline-none">
+                <option value="all">Name or Email</option>
+                <option value="name">Name Only</option>
+                <option value="email">Email Only</option>
+            </select>
+            <input type="text" th:field="*{value}" placeholder="Search contacts..."
+                   class="flex-1 rounded-lg border border-white/15 bg-[#0b101b] px-3.5 py-2 text-sm text-white placeholder:text-slate-500 focus:border-blue-500 focus:outline-none"/>
+            <button type="submit"
+                    class="px-4 py-2 rounded-lg border border-white/15 bg-white/[0.08] text-white text-sm font-medium hover:bg-white/[0.14]">
+                Search
+            </button>
+        </form>
+
+        <div class="mt-6 bg-[#0f1624]/90 border border-white/10 rounded-xl overflow-x-auto">
+            <div th:if="${contactPage.totalElements == 0}" class="px-6 py-12 text-center text-sm text-slate-400">
+                No contacts matched your search.
+            </div>
+            <table th:if="${contactPage.totalElements > 0}" class="w-full text-left text-sm">
+                <thead class="bg-black/30 text-xs font-medium text-slate-400 border-b border-white/10">
+                    <tr>
+                        <th class="px-5 py-3">Name</th>
+                        <th class="px-5 py-3">Email</th>
+                        <th class="px-5 py-3">Phone</th>
+                        <th class="px-5 py-3 text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-white/[0.06]">
+                    <tr th:each="c : ${contactPage.content}" class="hover:bg-white/[0.04]">
+                        <td class="px-5 py-3.5 font-medium text-white" th:text="${c.name}">Name</td>
+                        <td class="px-5 py-3.5 text-slate-300" th:text="${c.email}">email@example.com</td>
+                        <td class="px-5 py-3.5 text-slate-300 font-mono text-xs" th:text="${c.phoneNumber}">+1 555 000 0000</td>
+                        <td class="px-5 py-3.5 text-right whitespace-nowrap space-x-3">
+                            <a th:href="@{'/user/contacts/view/' + ${c.id}}" class="text-slate-300 hover:text-white font-medium">View</a>
+                            <a th:href="@{'/user/contacts/edit/' + ${c.id}}" class="text-blue-400 hover:text-blue-300 font-medium">Edit</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+</body>
+</html>

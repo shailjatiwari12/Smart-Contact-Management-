@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="messagebox" th:if="${session.message != null}" class="mb-5">
+    <div th:classappend="${session.message.type.name() == 'GREEN'} ? 'bg-emerald-950/60 border-emerald-500/30 text-emerald-300' :
+                         (${session.message.type.name() == 'RED'} ? 'bg-red-950/60 border-red-500/30 text-red-300' :
+                         (${session.message.type.name() == 'YELLOW'} ? 'bg-amber-950/60 border-amber-500/30 text-amber-300' :
+                          'bg-blue-950/60 border-blue-500/30 text-blue-300'))"
+         class="rounded-lg border px-4 py-3 text-sm font-medium">
+        <span th:text="${session.message.content}">Notification</span>
+    </div>
+    <th:block th:text="${@sessionHelper.removeMessage()}"></th:block>
+</div>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "SmartContact",
+  "description": "Smart Contact Management System with secure user authentication, contact directory management, search, and a complete Java 17 Spring Boot com.scm Maven project export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

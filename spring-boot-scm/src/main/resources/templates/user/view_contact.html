@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base :: layout(~{::section}, ~{::title})}">
+<head>
+    <title>Contact Details — SmartContact</title>
+</head>
+<body>
+<section class="max-w-6xl mx-auto px-6 py-10 flex flex-col md:flex-row gap-8">
+    <div th:replace="~{user/sidebar :: sidebar}"></div>
+
+    <div class="flex-1 min-w-0 max-w-2xl">
+        <div th:replace="~{message :: messagebox}"></div>
+
+        <div class="bg-[#0f1624]/90 border border-white/10 rounded-xl p-8">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                    <h1 class="text-2xl font-bold text-white" th:text="${contact.name}">Contact Name</h1>
+                    <p class="mt-1 text-sm text-slate-400" th:text="${contact.email}">contact@example.com</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <a th:href="@{'/user/contacts/edit/' + ${contact.id}}"
+                       class="px-4 py-2 rounded-lg bg-blue-600 text-white text-sm font-semibold hover:bg-blue-500">
+                        Edit
+                    </a>
+                    <form th:action="@{'/user/contacts/delete/' + ${contact.id}}" method="post"
+                          onsubmit="return confirm('Delete this contact permanently?');">
+                        <button type="submit"
+                                class="px-4 py-2 rounded-lg border border-red-500/35 bg-red-950/35 text-red-400 text-sm font-semibold hover:bg-red-950/65">
+                            Delete
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6 border-t border-white/10 pt-6 text-sm">
+                <div>
+                    <dt class="text-slate-400">Phone Number</dt>
+                    <dd class="mt-1 font-mono text-white" th:text="${contact.phoneNumber}">+1 555 000 0000</dd>
+                </div>
+                <div>
+                    <dt class="text-slate-400">Starred</dt>
+                    <dd class="mt-1 text-white" th:text="${contact.favourite ? 'Yes' : 'No'}">No</dd>
+                </div>
+                <div class="sm:col-span-2">
+                    <dt class="text-slate-400">Address</dt>
+                    <dd class="mt-1 text-white"
+                        th:text="${contact.address != null && !contact.address.isEmpty() ? contact.address : 'Not provided'}">
+                        Not provided
+                    </dd>
+                </div>
+                <div class="sm:col-span-2">
+                    <dt class="text-slate-400">Description / Notes</dt>
+                    <dd class="mt-1 text-slate-300 whitespace-pre-line"
+                        th:text="${contact.description != null && !contact.description.isEmpty() ? contact.description : 'No notes recorded.'}">
+                        No notes recorded.
+                    </dd>
+                </div>
+            </dl>
+
+            <div class="mt-8 border-t border-white/10 pt-5">
+                <a th:href="@{/user/contacts}" class="text-sm font-medium text-blue-400 hover:text-blue-300">
+                    &larr; Back to All Contacts
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>

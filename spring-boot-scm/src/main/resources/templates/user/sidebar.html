@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<aside th:fragment="sidebar" class="w-full md:w-60 shrink-0">
+    <nav class="bg-[#0f1624]/90 border border-white/10 rounded-xl p-3 space-y-1 text-sm font-medium">
+        <a th:href="@{/user/dashboard}"
+           th:classappend="${activeNav == 'dashboard'} ? 'bg-blue-500/20 text-white ring-1 ring-inset ring-blue-400/35' : 'text-slate-300 hover:bg-white/[0.06] hover:text-white'"
+           class="block rounded-lg px-3.5 py-2.5">Dashboard</a>
+        <a th:href="@{/user/contacts}"
+           th:classappend="${activeNav == 'contacts'} ? 'bg-blue-500/20 text-white ring-1 ring-inset ring-blue-400/35' : 'text-slate-300 hover:bg-white/[0.06] hover:text-white'"
+           class="block rounded-lg px-3.5 py-2.5">All Contacts</a>
+        <a th:href="@{/user/contacts/add}"
+           th:classappend="${activeNav == 'add'} ? 'bg-blue-500/20 text-white ring-1 ring-inset ring-blue-400/35' : 'text-slate-300 hover:bg-white/[0.06] hover:text-white'"
+           class="block rounded-lg px-3.5 py-2.5">Add Contact</a>
+        <a th:href="@{/user/profile}"
+           th:classappend="${activeNav == 'profile'} ? 'bg-blue-500/20 text-white ring-1 ring-inset ring-blue-400/35' : 'text-slate-300 hover:bg-white/[0.06] hover:text-white'"
+           class="block rounded-lg px-3.5 py-2.5">Profile</a>
+    </nav>
+</aside>
+</body>
+</html>

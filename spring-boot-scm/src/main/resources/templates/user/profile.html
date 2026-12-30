@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base :: layout(~{::section}, ~{::title})}">
+<head>
+    <title>Profile — SmartContact</title>
+</head>
+<body>
+<section class="max-w-6xl mx-auto px-6 py-10 flex flex-col md:flex-row gap-8">
+    <div th:replace="~{user/sidebar :: sidebar}"></div>
+
+    <div class="flex-1 min-w-0">
+        <div class="bg-[#0f1624]/90 border border-white/10 rounded-xl p-8">
+            <h1 class="text-2xl font-bold text-white" th:text="${loggedInUser.name}">User Name</h1>
+            <p class="mt-1 text-sm text-slate-400" th:text="${loggedInUser.email}">user@example.com</p>
+
+            <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6 border-t border-white/10 pt-6 text-sm">
+                <div>
+                    <dt class="text-slate-400">Phone Number</dt>
+                    <dd class="mt-1 font-medium text-white"
+                        th:text="${loggedInUser.phoneNumber != null && !loggedInUser.phoneNumber.isEmpty() ? loggedInUser.phoneNumber : 'Not provided'}">
+                        Not provided
+                    </dd>
+                </div>
+                <div>
+                    <dt class="text-slate-400">Account Provider</dt>
+                    <dd class="mt-1 font-medium text-white" th:text="${loggedInUser.provider}">SELF</dd>
+                </div>
+                <div class="sm:col-span-2">
+                    <dt class="text-slate-400">About</dt>
+                    <dd class="mt-1 text-slate-300"
+                        th:text="${loggedInUser.about != null && !loggedInUser.about.isEmpty() ? loggedInUser.about : 'No bio added yet.'}">
+                        No bio added yet.
+                    </dd>
+                </div>
+            </dl>
+        </div>
+    </div>
+</section>
+</body>
+</html>

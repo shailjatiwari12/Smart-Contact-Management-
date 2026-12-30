@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base :: layout(~{::section}, ~{::title})}">
+<head>
+    <title>Create Account — SmartContact</title>
+</head>
+<body>
+<section class="max-w-lg mx-auto px-6 py-14">
+    <div class="bg-[#0f1624]/90 border border-white/10 rounded-xl p-8">
+        <h1 class="text-2xl font-bold text-white">Create your account</h1>
+        <p class="mt-1.5 text-sm text-slate-400">Your contacts are stored privately and secured with BCrypt encryption.</p>
+
+        <form th:action="@{/do-register}" th:object="${userForm}" method="post" novalidate class="mt-6 space-y-4">
+            <div>
+                <label for="name" class="block text-sm font-medium text-slate-200 mb-1.5">Full Name</label>
+                <input id="name" th:field="*{name}" type="text" required
+                       class="w-full rounded-lg border border-white/15 bg-black/40 px-3.5 py-2 text-sm text-white placeholder:text-slate-500 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/25"
+                       placeholder="Elena Martinez"/>
+                <p th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="mt-1 text-xs text-red-400"></p>
+            </div>
+
+            <div>
+                <label for="email" class="block text-sm font-medium text-slate-200 mb-1.5">Email Address</label>
+                <input id="email" th:field="*{email}" type="email" required
+                       class="w-full rounded-lg border border-white/15 bg-black/40 px-3.5 py-2 text-sm text-white placeholder:text-slate-500 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/25"
+                       placeholder="elena@example.com"/>
+                <p th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="mt-1 text-xs text-red-400"></p>
+            </div>
+
+            <div>
+                <label for="password" class="block text-sm font-medium text-slate-200 mb-1.5">Password</label>
+                <input id="password" th:field="*{password}" type="password" required
+                       class="w-full rounded-lg border border-white/15 bg-black/40 px-3.5 py-2 text-sm text-white placeholder:text-slate-500 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/25"
+                       placeholder="At least 8 characters"/>
+                <p th:if="${#fields.hasErrors('password')}" th:errors="*{password}" class="mt-1 text-xs text-red-400"></p>
+            </div>
+
+            <div>
+                <label for="phoneNumber" class="block text-sm font-medium text-slate-200 mb-1.5">Phone Number (optional)</label>
+                <input id="phoneNumber" th:field="*{phoneNumber}" type="text"
+                       class="w-full rounded-lg border border-white/15 bg-black/40 px-3.5 py-2 text-sm text-white placeholder:text-slate-500 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/25"
+                       placeholder="+1 555 204 8810"/>
+                <p th:if="${#fields.hasErrors('phoneNumber')}" th:errors="*{phoneNumber}" class="mt-1 text-xs text-red-400"></p>
+            </div>
+
+            <div>
+                <label for="about" class="block text-sm font-medium text-slate-200 mb-1.5">About (optional)</label>
+                <textarea id="about" th:field="*{about}" rows="2"
+                          class="w-full rounded-lg border border-white/15 bg-black/40 px-3.5 py-2 text-sm text-white placeholder:text-slate-500 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/25"
+                          placeholder="Short bio or role"></textarea>
+                <p th:if="${#fields.hasErrors('about')}" th:errors="*{about}" class="mt-1 text-xs text-red-400"></p>
+            </div>
+
+            <button type="submit"
+                    class="w-full rounded-lg bg-blue-600 py-2.5 text-sm font-semibold text-white hover:bg-blue-500">
+                Create Account
+            </button>
+        </form>
+
+        <p class="mt-6 text-center text-sm text-slate-400">
+            Already registered?
+            <a th:href="@{/login}" class="font-semibold text-blue-400 hover:text-blue-300">Sign in</a>
+        </p>
+    </div>
+</section>
+</body>
+</html>
